@@ -72,7 +72,7 @@ export default function ChannelDetailAnalytics({
   if (isLoading) {
     return (
       <div className="flex justify-center items-center p-8">
-        <div className="text-gray-400">Loading channel detail...</div>
+        <div className="text-gray-400">チャンネル詳細を読み込み中...</div>
       </div>
     );
   }
@@ -80,7 +80,7 @@ export default function ChannelDetailAnalytics({
   if (error) {
     return (
       <div className="p-4 bg-red-500/10 border border-red-500 rounded-lg">
-        <p className="text-red-500">Error loading channel detail: {String(error)}</p>
+        <p className="text-red-500">チャンネル詳細の読み込みに失敗しました: {String(error)}</p>
       </div>
     );
   }
@@ -88,7 +88,7 @@ export default function ChannelDetailAnalytics({
   if (!channelStats) {
     return (
       <div className="p-8 text-center text-gray-400">
-        No data available for this channel.
+        選択した期間にこのチャンネルのデータがありません。
       </div>
     );
   }
@@ -133,7 +133,7 @@ export default function ChannelDetailAnalytics({
           onClick={onBackClick}
           className="text-blue-600 dark:text-blue-400 hover:underline"
         >
-          ← Top Channels
+          ← トップチャンネルへ戻る
         </button>
         <span className="text-gray-400">/</span>
         <span className="text-gray-900 dark:text-gray-100 font-semibold">{channelName}</span>

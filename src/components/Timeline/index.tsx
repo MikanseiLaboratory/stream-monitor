@@ -25,7 +25,7 @@ const Timeline: React.FC = () => {
     <ErrorBoundary>
       <div className="p-6 space-y-6">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Timeline</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">タイムライン</h1>
         </div>
 
         {/* モード切り替えタブ */}

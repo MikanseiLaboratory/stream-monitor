@@ -117,10 +117,12 @@ export function SQLViewer() {
 
   // テンプレートを削除
   const deleteTemplate = async (id: number) => {
+    const target = templates.find((t) => t.id === id);
+    const targetLabel = target ? `テンプレート「${target.name}」` : 'このテンプレート';
     const confirmed = await confirm({
-      title: 'テンプレートの削除',
-      message: 'このテンプレートを削除しますか？',
-      confirmText: '削除',
+      title: 'テンプレートを削除',
+      message: `${targetLabel}を削除します。この操作は元に戻せません。`,
+      confirmText: 'テンプレートを削除',
       type: 'danger',
     });
     
@@ -161,10 +163,10 @@ export function SQLViewer() {
     <div className="space-y-6 animate-fade-in">
       <div>
         <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
-          SQLビューワー
+          SQLビューア
         </h1>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-          DuckDBデータベースにSQLクエリを実行
+          DuckDBデータベースにSQLクエリを直接実行します（複数文を入力した場合は先頭の1文のみ実行されます）
         </p>
         {dbInfo && (
           <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 font-mono select-text">
@@ -361,7 +363,7 @@ export function SQLViewer() {
                   }}
                   className="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-gray-700 dark:text-gray-300 rounded transition-colors"
                 >
-                  💾 保存
+                  💾 テンプレート保存
                 </button>
                 <button
                   onClick={executeQuery}

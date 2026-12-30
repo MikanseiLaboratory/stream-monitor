@@ -75,7 +75,7 @@ export function OAuthWarningBanner() {
                 d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
               />
             </svg>
-            設定ページへ移動
+            設定を開く
           </button>
         </div>
       </div>

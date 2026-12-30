@@ -250,7 +250,7 @@ export function ChannelItem({ channel, onDelete, onToggle, onUpdate }: ChannelIt
                       ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300'
                       : 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300'
                   }`}>
-                    {channel.broadcaster_type === 'partner' ? '✓ パートナー' : '✓ アフェリエイト'}
+                    {channel.broadcaster_type === 'partner' ? '✓ パートナー' : '✓ アフィリエイト'}
                   </span>
                 </>
               )}

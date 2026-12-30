@@ -55,7 +55,7 @@ export function GameCategoryManager() {
           ゲームカテゴリ管理
         </h2>
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-          Twitch カテゴリID→名前の管理（自動発見された配信から自動登録されます）
+          Twitch カテゴリIDと名前の対応一覧（配信データ収集・自動発見時に自動登録されます）
         </p>
       </div>
 
@@ -84,7 +84,9 @@ export function GameCategoryManager() {
           </div>
         ) : filteredCategories.length === 0 ? (
           <div className="p-4 text-center text-sm text-gray-500 dark:text-gray-400">
-            {searchQuery ? '検索結果がありません' : 'カテゴリがありません'}
+            {searchQuery
+              ? '条件に一致するカテゴリが見つかりません。検索語を変更してお試しください。'
+              : '登録済みのカテゴリはまだありません。配信データを収集すると自動で追加されます。'}
           </div>
         ) : (
           <table className="w-full text-xs">
@@ -146,10 +148,6 @@ export function GameCategoryManager() {
             </tbody>
           </table>
         )}
-      </div>
-
-      <div className="text-xs text-gray-500 dark:text-gray-400">
-        💡 ヒント: カテゴリは配信データの収集時に自動的に登録されます
       </div>
     </section>
   );

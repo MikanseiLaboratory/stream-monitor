@@ -60,7 +60,7 @@ export default function GameAnalytics({
   if (isLoading) {
     return (
       <div className="flex justify-center items-center p-8">
-        <div className="text-gray-400">Loading game analytics...</div>
+        <div className="text-gray-400">ゲーム分析を読み込み中...</div>
       </div>
     );
   }
@@ -68,7 +68,7 @@ export default function GameAnalytics({
   if (error) {
     return (
       <div className="p-4 bg-red-500/10 border border-red-500 rounded-lg">
-        <p className="text-red-500">Error loading analytics: {String(error)}</p>
+        <p className="text-red-500">ゲーム分析の読み込みに失敗しました: {String(error)}</p>
       </div>
     );
   }
@@ -76,7 +76,7 @@ export default function GameAnalytics({
   if (!analytics || analytics.length === 0) {
     return (
       <div className="p-8 text-center text-gray-400">
-        No analytics data available for the selected period.
+        選択した期間にゲーム分析のデータがありません。期間やカテゴリを変更してお試しください。
       </div>
     );
   }

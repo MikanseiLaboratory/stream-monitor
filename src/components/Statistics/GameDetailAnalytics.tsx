@@ -57,7 +57,7 @@ export default function GameDetailAnalytics({
   if (isLoading) {
     return (
       <div className="flex justify-center items-center p-8">
-        <div className="text-gray-400">Loading game detail...</div>
+        <div className="text-gray-400">ゲーム詳細を読み込み中...</div>
       </div>
     );
   }
@@ -65,7 +65,7 @@ export default function GameDetailAnalytics({
   if (error) {
     return (
       <div className="p-4 bg-red-500/10 border border-red-500 rounded-lg">
-        <p className="text-red-500">Error loading game detail: {String(error)}</p>
+        <p className="text-red-500">ゲーム詳細の読み込みに失敗しました: {String(error)}</p>
       </div>
     );
   }
@@ -110,7 +110,7 @@ export default function GameDetailAnalytics({
           onClick={onBackClick}
           className="text-blue-600 dark:text-blue-400 hover:underline"
         >
-          ← Top Games
+          ← トップゲームへ戻る
         </button>
         <span className="text-gray-400">/</span>
         <span className="text-gray-900 dark:text-gray-100 font-semibold">{category}</span>

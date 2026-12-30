@@ -33,7 +33,7 @@ export function DateRangePicker({ startDate, endDate, onChange }: DateRangePicke
           onClick={() => setDateRange(1)}
           className="px-3 py-1 text-sm bg-gray-100 dark:bg-slate-700 hover:bg-gray-200 dark:hover:bg-slate-600 text-gray-900 dark:text-gray-100 rounded-md transition-colors"
         >
-          今日
+          昨日〜今日
         </button>
         <button
           onClick={() => setDateRange(7)}

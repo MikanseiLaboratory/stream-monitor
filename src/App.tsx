@@ -150,7 +150,7 @@ function App() {
       const authErrorUnlisten = await listen("auth-error", () => {
         console.log("Authentication error detected");
         addToast(
-          "認証エラーが発生しました。設定を確認してください。",
+          "配信データの取得中に認証エラーが発生しました。続く場合は「設定」タブで認証状態を確認してください。",
           "warning",
           8000
         );

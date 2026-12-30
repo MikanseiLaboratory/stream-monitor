@@ -42,7 +42,7 @@ const AnomalyChatModal: React.FC<AnomalyChatModalProps> = ({
       setMessages(data);
     } catch (err) {
       console.error('Failed to fetch chat messages:', err);
-      setError(err instanceof Error ? err.message : 'Failed to fetch chat messages');
+      setError(err instanceof Error ? err.message : 'チャットメッセージの取得に失敗しました');
     } finally {
       setLoading(false);
     }

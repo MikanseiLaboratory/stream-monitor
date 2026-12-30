@@ -55,7 +55,7 @@ export default function TopChannelsAnalytics({
   if (error) {
     return (
       <div className="p-4 bg-red-500/10 border border-red-500 rounded-lg">
-        <p className="text-red-500">Error loading analytics: {String(error)}</p>
+        <p className="text-red-500">チャンネルランキングの読み込みに失敗しました: {String(error)}</p>
       </div>
     );
   }
@@ -63,7 +63,7 @@ export default function TopChannelsAnalytics({
   if (!channelAnalytics || channelAnalytics.length === 0) {
     return (
       <div className="p-8 text-center text-gray-400">
-        No channel data available for the selected period.
+        選択した期間にチャンネルデータがありません。期間を変更してお試しください。
       </div>
     );
   }

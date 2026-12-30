@@ -44,8 +44,8 @@ export class ErrorBoundary extends Component<Props, State> {
                 </h3>
                 <div className="mt-2 text-sm text-red-700">
                   <p>
-                    アプリケーションで予期しないエラーが発生しました。
-                    ページを再読み込みするか、開発者に連絡してください。
+                    画面の表示中に予期しないエラーが発生しました。
+                    画面を再読み込みして、もう一度お試しください。
                   </p>
                   {this.state.error && (
                     <details className="mt-2">
@@ -61,7 +61,7 @@ export class ErrorBoundary extends Component<Props, State> {
                     onClick={() => window.location.reload()}
                     className="bg-red-100 hover:bg-red-200 text-red-800 px-3 py-1 rounded-md text-sm font-medium"
                   >
-                    ページを再読み込み
+                    画面を再読み込み
                   </button>
                 </div>
               </div>

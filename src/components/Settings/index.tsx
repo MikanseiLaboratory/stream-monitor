@@ -125,7 +125,7 @@ export function Settings() {
                   OS起動時に自動起動
                 </span>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  Windowsの起動時にアプリを自動的に起動します
+                  OS起動時にアプリを自動的に起動します
                 </p>
               </div>
               <button
@@ -176,7 +176,7 @@ export function Settings() {
                     : 'bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-600 border border-gray-200 dark:border-slate-600'
                 }`}
               >
-                🔐 認証
+                {hasTwitchToken ? '🔐 再認証' : '🔐 Twitchで認証'}
               </button>
             )}
           </div>
@@ -217,7 +217,7 @@ export function Settings() {
                   : 'bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-600 border border-gray-200 dark:border-slate-600'
               }`}
             >
-              トークン
+              トークンを設定
             </button>
             <button
               onClick={() => setYoutubeAuthMethod(youtubeAuthMethod === 'config' ? null : 'config')}

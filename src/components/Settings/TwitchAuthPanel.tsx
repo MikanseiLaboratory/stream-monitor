@@ -237,7 +237,7 @@ export function TwitchAuthPanel({ onClose, onSuccess }: TwitchAuthPanelProps) {
                 onClick={handleCopyCode}
                 className="absolute top-2 right-2 px-3 py-1 text-xs bg-purple-600 hover:bg-purple-700 text-white rounded transition-colors"
               >
-                コピー
+                コードをコピー
               </button>
             </div>
 
@@ -301,32 +301,21 @@ export function TwitchAuthPanel({ onClose, onSuccess }: TwitchAuthPanelProps) {
               {loading ? (
                 <span className="flex items-center justify-center space-x-2">
                   <span className="animate-spin">⏳</span>
-                  <span>準備中...</span>
+                  <span>発行中...</span>
                 </span>
               ) : (
-                'Twitchで認証'
+                '認証コードを発行'
               )}
             </button>
 
             <div className="text-xs text-gray-500 dark:text-gray-400 space-y-1">
-              <p>✓ 安全なDevice Code認証</p>
-              <p>✓ Client Secret不要</p>
-              <p>✓ リフレッシュトークン対応（30日間有効）</p>
-              <p>✓ 自動トークン更新</p>
+              <p>✓ Client Secret不要（Device Code Grant Flow）</p>
+              <p>✓ ブラウザでコードを入力するとトークンを自動取得</p>
+              <p>✓ リフレッシュトークンによる自動更新に対応</p>
             </div>
           </div>
         </div>
       )}
-
-      {/* 補足説明 */}
-      <div className="text-xs text-gray-500 dark:text-gray-400 p-3 bg-blue-50 dark:bg-blue-900/10 rounded-lg border border-blue-200 dark:border-blue-800">
-        <p className="font-semibold text-blue-700 dark:text-blue-400 mb-1">💡 Device Code認証について</p>
-        <p>
-          Device Code Grant Flow は、デスクトップアプリケーション向けのTwitch公式推奨認証方式です。
-          Client Secretを埋め込む必要がなく、セキュアに認証できます。
-          ブラウザで認証コードを入力するだけで、アプリケーションが自動的にトークンを取得します。
-        </p>
-      </div>
     </div>
   );
 }
