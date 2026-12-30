@@ -191,7 +191,7 @@ export function Export() {
 
       setMessage({
         type: 'success',
-        text: 'エクスポートが完了しました'
+        text: `${filePath} にエクスポートしました`
       });
     } catch (error) {
       console.error('Export error:', error);
@@ -284,7 +284,7 @@ export function Export() {
             </div>
             
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-              ※ 実際のエクスポートでは全データが出力されます
+              ※ 実際のエクスポートでは指定期間の全行が出力されます（UTF-8 BOM付き）
             </p>
           </div>
         )}
@@ -305,7 +305,7 @@ export function Export() {
                 エクスポート中...
               </span>
             ) : (
-              'エクスポート'
+              '保存先を選んでエクスポート'
             )}
           </button>
         </div>

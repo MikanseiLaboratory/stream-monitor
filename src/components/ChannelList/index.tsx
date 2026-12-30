@@ -51,10 +51,12 @@ export function ChannelList() {
   });
 
   const handleDelete = async (channelId: number) => {
+    const target = channels.find((c) => c.id === channelId);
+    const targetName = target ? `「${target.display_name || target.channel_name}」` : 'このチャンネル';
     const confirmed = await confirm({
-      title: 'チャンネルの削除',
-      message: 'このチャンネルを削除しますか？',
-      confirmText: '削除',
+      title: 'チャンネルを削除',
+      message: `${targetName}の監視を停止し、収集済みの配信履歴・統計データ・チャットログもすべて完全に削除します。この操作は元に戻せません。`,
+      confirmText: '完全に削除',
       type: 'danger',
     });
     

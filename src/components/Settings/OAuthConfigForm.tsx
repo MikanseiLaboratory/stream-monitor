@@ -73,10 +73,12 @@ export function OAuthConfigForm({ platform, onClose }: OAuthConfigFormProps) {
   };
 
   const handleDelete = async () => {
+    const deleteTarget =
+      platform === 'twitch' ? 'Client ID' : 'Client IDとClient Secret';
     const confirmed = await confirm({
-      title: 'OAuth設定の削除',
-      message: `${platformName}のOAuth設定を削除しますか？\n\n注意: この操作により、保存されたClient IDとClient Secretが完全に削除されます。`,
-      confirmText: '削除',
+      title: `${platformName} OAuth設定を削除`,
+      message: `保存されている${platformName}の${deleteTarget}を削除します。再度利用する場合は再設定が必要です。`,
+      confirmText: '設定を削除',
       type: 'danger',
     });
     

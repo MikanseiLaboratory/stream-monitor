@@ -32,7 +32,7 @@ export function DatabaseErrorDialog({
       }
     } catch (error) {
       console.error("Failed to recreate database:", error);
-      toast.error(`データベースの再作成中にエラーが発生しました: ${error}`);
+      toast.error(`データベースの再作成に失敗しました: ${error}`);
     } finally {
       setIsProcessing(false);
     }
@@ -59,11 +59,8 @@ export function DatabaseErrorDialog({
             </svg>
           </div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-            データベースエラー
-          </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
             データベースの初期化に失敗しました
-          </p>
+          </h2>
         </div>
 
         {/* エラーメッセージ */}
@@ -74,18 +71,10 @@ export function DatabaseErrorDialog({
         </div>
 
         {/* オプション説明 */}
-        <div className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+        <div className="text-sm text-gray-600 dark:text-gray-400">
           <p>
-            以下のオプションからデータベースの問題を解決する方法を選択してください：
+            既存のデータベース（stream_stats.db）を stream_stats.db.backup として残し、新しい空のデータベースを作成できます。
           </p>
-          <ul className="list-disc list-inside space-y-1 ml-4">
-            <li>
-              <strong>バックアップして新規作成:</strong> 既存のデータをバックアップし、新しいデータベースを作成します
-            </li>
-            <li>
-              <strong>キャンセル:</strong> アプリケーションを終了します
-            </li>
-          </ul>
         </div>
 
         {/* アクションボタン */}
@@ -116,7 +105,7 @@ export function DatabaseErrorDialog({
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                   />
                 </svg>
-                <span>処理中...</span>
+                <span>新規作成中...</span>
               </>
             ) : (
               <>
@@ -143,7 +132,7 @@ export function DatabaseErrorDialog({
             disabled={isProcessing}
             className="w-full bg-gray-200 hover:bg-gray-300 disabled:bg-gray-100 dark:bg-slate-700 dark:hover:bg-slate-600 dark:disabled:bg-slate-800 text-gray-800 dark:text-gray-200 font-medium py-3 px-4 rounded-lg transition-colors duration-200"
           >
-            キャンセル
+            ウィンドウを閉じる
           </button>
         </div>
       </div>

@@ -102,7 +102,7 @@ export function ChannelEditForm({ channel, onSuccess, onCancel }: ChannelEditFor
         {/* ポーリング間隔 */}
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            監視間隔（秒）
+            監視間隔
           </label>
           <select
             {...register("poll_interval", {
@@ -146,7 +146,7 @@ export function ChannelEditForm({ channel, onSuccess, onCancel }: ChannelEditFor
           disabled={isLoading}
           className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {isLoading ? "更新中..." : "更新"}
+          {isLoading ? "保存中..." : "変更を保存"}
         </button>
       </div>
     </form>

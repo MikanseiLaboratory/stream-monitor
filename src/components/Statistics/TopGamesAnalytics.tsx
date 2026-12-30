@@ -61,7 +61,7 @@ export default function TopGamesAnalytics({
   if (error) {
     return (
       <div className="p-4 bg-red-500/10 border border-red-500 rounded-lg">
-        <p className="text-red-500">Error loading analytics: {String(error)}</p>
+        <p className="text-red-500">ゲームランキングの読み込みに失敗しました: {String(error)}</p>
       </div>
     );
   }
@@ -69,7 +69,7 @@ export default function TopGamesAnalytics({
   if (!gameAnalytics || gameAnalytics.length === 0) {
     return (
       <div className="p-8 text-center text-gray-400">
-        No game data available for the selected period.
+        選択した期間にゲームデータがありません。期間を変更してお試しください。
       </div>
     );
   }

@@ -279,7 +279,7 @@ export function ChannelForm({ onSuccess, onCancel }: ChannelFormProps) {
         {/* ポーリング間隔 */}
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            監視間隔（秒）
+            監視間隔
           </label>
           <select
             {...register("poll_interval", { 
@@ -325,7 +325,7 @@ export function ChannelForm({ onSuccess, onCancel }: ChannelFormProps) {
           disabled={isLoading}
           className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {isLoading ? "追加中..." : "追加"}
+          {isLoading ? "追加中..." : "チャンネルを追加"}
         </button>
       </div>
     </form>

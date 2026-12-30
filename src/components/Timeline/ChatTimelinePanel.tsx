@@ -104,7 +104,7 @@ const ChatTimelinePanel: React.FC<ChatTimelinePanelProps> = ({
         ) : (
           <div className="flex items-center justify-center h-full">
             <p className="text-gray-500 dark:text-gray-400 text-center">
-              この時間帯にチャットメッセージがありません
+              この配信のチャットメッセージはありません
             </p>
           </div>
         )}

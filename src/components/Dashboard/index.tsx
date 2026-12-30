@@ -72,7 +72,7 @@ function LiveChannelCard({ channel, onPromote }: LiveChannelCardProps) {
             }}
             className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
           >
-            手動登録に昇格
+            手動登録に追加
           </button>
         )}
       </div>
@@ -201,7 +201,7 @@ function DiscoveredStreamCard({
             onClick={() => onPromote(stream.twitch_user_id.toString())}
             className="text-xs px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white rounded transition-colors"
           >
-            手動登録に昇格
+            手動登録に追加
           </button>
         )}
       </div>
@@ -368,7 +368,7 @@ export function Dashboard() {
         queryClient.setQueryData(["channels"], context.previousChannels);
       }
       setPromotedIds(new Set());
-      toast.error(`エラー: ${_err}`);
+      toast.error(`手動登録への追加に失敗しました: ${_err}`);
     },
     onSuccess: (promotedIdsResult, channelIds) => {
       setSelectedIds((prev) => {
@@ -377,7 +377,7 @@ export function Dashboard() {
         return next;
       });
       if (promotedIdsResult.length > 1) {
-        toast.success(`${promotedIdsResult.length}件のチャンネルを昇格しました`);
+        toast.success(`${promotedIdsResult.length}件のチャンネルを手動登録に追加しました`);
       }
     },
     onSettled: () => {
@@ -389,10 +389,10 @@ export function Dashboard() {
 
   const handlePromote = async (channelId: string) => {
     const confirmed = await confirm({
-      title: "チャンネルの昇格",
+      title: "手動登録に追加",
       message:
-        "このチャンネルを手動登録に昇格しますか？\n\n配信終了後も監視を継続します。",
-      confirmText: "昇格",
+        "このチャンネルを手動登録チャンネルとして追加します。配信終了後も自動削除されず、監視を継続します。",
+      confirmText: "手動登録に追加",
       type: "info",
     });
     if (confirmed) {
@@ -404,9 +404,9 @@ export function Dashboard() {
     if (selectedIds.size === 0) return;
     const count = selectedIds.size;
     const confirmed = await confirm({
-      title: "複数チャンネルの昇格",
-      message: `${count}件のチャンネルを手動登録に昇格しますか？\n\n配信終了後も監視を継続します。`,
-      confirmText: "昇格",
+      title: `${count}件を手動登録に追加`,
+      message: `選択した${count}件のチャンネルを手動登録チャンネルとして追加します。配信終了後も自動削除されず、監視を継続します。`,
+      confirmText: `${count}件を追加`,
       type: "info",
     });
     if (confirmed) {
@@ -607,11 +607,22 @@ export function Dashboard() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
               </div>
-              <p className="text-gray-500 dark:text-gray-400 font-medium mb-1">現在ライブ中のチャンネルはありません</p>
-              {allChannels && allChannels.length > 0 && (
-                <p className="text-xs text-gray-400 dark:text-gray-500">
-                  {allChannels.length}件のチャンネルを監視中
-                </p>
+              {allChannels && allChannels.length === 0 ? (
+                <>
+                  <p className="text-gray-500 dark:text-gray-400 font-medium mb-1">監視対象のチャンネルがありません</p>
+                  <p className="text-xs text-gray-400 dark:text-gray-500">
+                    「チャンネル管理」タブから監視するチャンネルを追加してください
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-gray-500 dark:text-gray-400 font-medium mb-1">現在ライブ中のチャンネルはありません</p>
+                  {allChannels && allChannels.length > 0 && (
+                    <p className="text-xs text-gray-400 dark:text-gray-500">
+                      {allChannels.length}件のチャンネルを監視中
+                    </p>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -679,7 +690,7 @@ export function Dashboard() {
                   disabled={promoteMutation.isPending}
                   className="text-xs px-3 py-1.5 bg-blue-500 hover:bg-blue-600 disabled:opacity-50 text-white rounded transition-colors"
                 >
-                  {promoteMutation.isPending ? "昇格中..." : `選択した${selectedIds.size}件を昇格`}
+                  {promoteMutation.isPending ? "追加中..." : `選択した${selectedIds.size}件を手動登録に追加`}
                 </button>
               )}
             </div>
@@ -730,7 +741,7 @@ export function Dashboard() {
             </div>
             <p className="text-gray-600 dark:text-gray-400 font-medium mb-1">自動発見された配信はありません</p>
             <p className="text-xs text-gray-400 dark:text-gray-500">
-              設定から自動発見機能を有効にしてください
+              条件に一致する配信がないか、自動発見が無効です。「設定」タブで状態とフィルター条件を確認してください
             </p>
           </div>
         )}

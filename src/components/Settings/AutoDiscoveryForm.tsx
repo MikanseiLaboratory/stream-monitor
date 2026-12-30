@@ -122,10 +122,10 @@ export function AutoDiscoveryForm() {
 
     try {
       await discoveryApi.saveAutoDiscoverySettings(settings);
-      setSuccess('保存しました');
+      setSuccess('自動発見の設定を保存しました');
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
-      setError(String(err));
+      setError(`設定の保存に失敗しました: ${String(err)}`);
     } finally {
       setLoading(false);
     }
@@ -139,10 +139,10 @@ export function AutoDiscoveryForm() {
     try {
       const newEnabled = await discoveryApi.toggleAutoDiscovery();
       setSettings((prev) => ({ ...prev, enabled: newEnabled }));
-      setSuccess(newEnabled ? '有効化しました' : '無効化しました');
+      setSuccess(newEnabled ? '自動発見を有効にしました' : '自動発見を無効にしました');
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
-      setError(String(err));
+      setError(`自動発見の切り替えに失敗しました: ${String(err)}`);
     } finally {
       setLoading(false);
     }
@@ -256,7 +256,7 @@ export function AutoDiscoveryForm() {
           } disabled:opacity-50 disabled:cursor-not-allowed`}
           title={!hasClientId ? 'Client IDを設定してください' : ''}
         >
-          {settings.enabled ? 'ON' : 'OFF'}
+          {settings.enabled ? '自動発見を停止' : '自動発見を開始'}
         </button>
         <button
           onClick={() => setShowDetails(!showDetails)}

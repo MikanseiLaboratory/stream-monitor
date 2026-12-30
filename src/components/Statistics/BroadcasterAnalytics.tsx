@@ -70,7 +70,7 @@ export default function BroadcasterAnalytics({
           </select>
         </div>
         <div className="flex justify-center items-center p-8">
-          <div className="text-gray-400">Loading broadcaster analytics...</div>
+          <div className="text-gray-400">配信者分析を読み込み中...</div>
         </div>
       </div>
     );
@@ -98,7 +98,7 @@ export default function BroadcasterAnalytics({
           </select>
         </div>
         <div className="p-4 bg-red-500/10 border border-red-500 rounded-lg">
-          <p className="text-red-500">Error loading analytics: {String(error)}</p>
+          <p className="text-red-500">配信者分析の読み込みに失敗しました: {String(error)}</p>
         </div>
       </div>
     );
@@ -126,7 +126,7 @@ export default function BroadcasterAnalytics({
           </select>
         </div>
         <div className="p-8 text-center text-gray-400">
-          No analytics data available for the selected period.
+          選択した期間に配信者分析のデータがありません。期間やチャンネルを変更してお試しください。
         </div>
       </div>
     );
